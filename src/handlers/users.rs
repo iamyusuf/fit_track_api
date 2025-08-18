@@ -20,6 +20,7 @@ pub struct NewUserRequest {
 #[post("/users/register", data = "<new_user>")]
 pub fn register_user(new_user: Json<NewUserRequest>) -> &'static str {
     println!("New user registration: {:?}", new_user);
+    println!("Email: {}, Username: {}", new_user.email, new_user.username);
     "User registered"
 }
 
