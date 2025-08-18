@@ -14,6 +14,7 @@ async fn main() -> Result<(), rocket::Error> {
     let _rocket = rocket::build()
         .configure(config)
         .mount("/", routes![index, delay])
+        .mount("/api", handlers::users::routes())
         .launch()
         .await;
 
