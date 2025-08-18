@@ -31,21 +31,27 @@ pub struct LoginResponse {
 
 
 #[post("/users/register", data = "<new_user>")]
-pub fn register_user(new_user: Json<NewUserRequest>) -> Json<NewUserResponse> {
+pub fn register_user(new_user: Json<NewUserRequest>) -> Json<serde_json::Value> {
     println!("New user registration: {:?}", new_user);
     println!("Email: {}, Username: {}", new_user.email, new_user.username);
-    Json(NewUserResponse {
-        id: 1,
-        message: "User registered".into(),
-    })
+    let id = 1; // Simulate user ID assignment
+    let message = "User registered successfully".to_owned();
+    Json(serde_json::json!({
+        "message": message,
+        "user": {
+            "id": id,
+            "email": new_user.email,
+            "username": new_user.username
+        }
+    }))
 }
 
 #[post("/users/login")]
-pub fn login_user() -> Json<LoginResponse> {
-    Json(LoginResponse {
-        access_token: "some_access_token".into(),
-        refresh_token: "some_refresh_token".into(),
-    })
+pub fn login_user() -> Json<serde_json::Value> {
+    Json(serde_json::json!({
+        "access_token": "some_access_token",
+        "refresh_token": "some_refresh_token"
+    }))
 }
 
 #[get("/users/<id>")]
