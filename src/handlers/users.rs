@@ -1,3 +1,12 @@
+/***
+* User Management (Demonstrates auth, hashing with bcrypt, and role-based access):
+* POST /users/register: Create a new user (email, password, username).
+* POST /users/login: Authenticate and return JWT.
+* GET /users/{id}: Get user profile (with caching).
+* PUT /users/{id}: Update profile (e.g., upload avatar).
+* DELETE /users/{id}: Soft delete (admin only).
+*/
+
 #[post("/users/register")]
 pub fn register_user() -> &'static str {
     "User registered"
