@@ -16,6 +16,7 @@ async fn main() -> Result<(), rocket::Error> {
         .mount("/", routes![index, delay])
         .mount("/api", handlers::users::routes())
         .mount("/api", handlers::logs::routes())
+        .mount("/api", handlers::routines::routes())
         .launch()
         .await;
 
