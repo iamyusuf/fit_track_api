@@ -48,9 +48,12 @@ pub fn register_user(new_user: Json<NewUserRequest>) -> Json<serde_json::Value> 
 
 #[post("/users/login")]
 pub fn login_user() -> Json<serde_json::Value> {
+    let access_token = "some_access_token".to_owned();
+    let refresh_token = "some_refresh_token".to_owned();
+    
     Json(serde_json::json!({
-        "access_token": "some_access_token",
-        "refresh_token": "some_refresh_token"
+        "access_token": access_token,
+        "refresh_token": refresh_token
     }))
 }
 
