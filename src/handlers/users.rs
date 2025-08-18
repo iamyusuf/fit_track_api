@@ -7,8 +7,19 @@
 * DELETE /users/{id}: Soft delete (admin only).
 */
 
-#[post("/users/register")]
-pub fn register_user() -> &'static str {
+use rocket::serde::json::Json;
+
+
+#[derive(Debug, serde::Deserialize, serde::Serialize)]
+pub struct NewUserRequest {
+    email: String,
+    password: String,
+    username: String,
+}
+
+#[post("/users/register", data = "<new_user>")]
+pub fn register_user(new_user: Json<NewUserRequest>) -> &'static str {
+    println!("New user registration: {:?}", new_user);
     "User registered"
 }
 
