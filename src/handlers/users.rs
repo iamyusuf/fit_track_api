@@ -17,16 +17,35 @@ pub struct NewUserRequest {
     username: String,
 }
 
+#[derive(serde::Serialize)]
+pub struct NewUserResponse {
+    id: u64,
+    message: String,
+}
+
+#[derive(serde::Serialize)]
+pub struct LoginResponse {
+    access_token: String,
+    refresh_token: String,
+}
+
+
 #[post("/users/register", data = "<new_user>")]
-pub fn register_user(new_user: Json<NewUserRequest>) -> &'static str {
+pub fn register_user(new_user: Json<NewUserRequest>) -> Json<NewUserResponse> {
     println!("New user registration: {:?}", new_user);
     println!("Email: {}, Username: {}", new_user.email, new_user.username);
-    "User registered"
+    Json(NewUserResponse {
+        id: 1,
+        message: "User registered".into(),
+    })
 }
 
 #[post("/users/login")]
-pub fn login_user() -> &'static str {
-    "User logged in"
+pub fn login_user() -> Json<LoginResponse> {
+    Json(LoginResponse {
+        access_token: "some_access_token".into(),
+        refresh_token: "some_refresh_token".into(),
+    })
 }
 
 #[get("/users/<id>")]
