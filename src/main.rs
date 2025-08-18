@@ -1,20 +1,8 @@
-use std::time::Duration;
-
-use rocket::tokio::time::sleep;
-
 #[macro_use] extern crate rocket;
 
-#[get("/")]
-fn index() -> &'static str {
-    "Welcome to Rocket"
-}
-
-
-#[get("/delay/<seconds>")]
-async fn delay(seconds: u64) -> String {
-    sleep(Duration::from_secs(seconds)).await;
-    format!("Waited for {seconds} seconds")
-}
+mod handlers;
+use handlers::welcome::{index, delay};
+mod middlewares;
 
 #[rocket::main]
 async fn main() -> Result<(), rocket::Error> {
