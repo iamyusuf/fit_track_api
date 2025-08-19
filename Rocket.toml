@@ -1,0 +1,4 @@
+[default.databases.sea_orm]
+url = "mysql://root:password@localhost:3306/fit_track_rs"
+
+
