@@ -3,17 +3,17 @@ use rocket::serde::json::Json;
 use sea_orm::DatabaseConnection;
 
 #[get("/health/liveness")]
-pub fn liveness() -> Json<&'static str> {
-    Json("alive")
+pub fn liveness() -> Json<serde_json::Value> {
+    Json(serde_json::json!({"status": "alive"}))
 }
 
 #[get("/health/readiness")]
-pub async fn readiness(db: &State<DatabaseConnection>) -> Json<&'static str> {
+pub async fn readiness(db: &State<DatabaseConnection>) -> Json<serde_json::Value> {
     // Try a simple query to check DB connection
     if db.ping().await.is_ok() {
-        Json("ready")
+        Json(serde_json::json!({"status": "ready"}))
     } else {
-        Json("not ready")
+        Json(serde_json::json!({"status": "not ready"}))
     }
 }
 
